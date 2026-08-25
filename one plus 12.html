@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>purchase page</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f5f7;
+      color: #1d1d1f;
+    }
+    header {
+      background: #000;
+      color: white;
+      padding: 18px 8%;
+      font-size: 22px;
+      font-weight: bold;
+    }
+    main {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+    .product {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 45px;
+      background: white;
+      padding: 35px;
+      border-radius: 20px;
+    }
+    .product img {
+      width: 100%;
+      max-height: 500px;
+      object-fit: contain;
+    }
+    h1 { font-size: 38px; margin-top: 0; }
+    .price { font-size: 28px; font-weight: bold; margin: 25px 0; }
+    label {
+      display: block;
+      margin: 18px 0 8px;
+      font-weight: bold;
+    }
+    select, input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #bbb;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+    button {
+      width: 100%;
+      padding: 15px;
+      margin-top: 25px;
+      border: 0;
+      border-radius: 25px;
+      background: #0071e3;
+      color: white;
+      font-size: 17px;
+      cursor: pointer;
+    }
+    button:hover { background: #005bb5; }
+    #message {
+      display: none;
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 8px;
+      background: #d9f7df;
+      color: #176b2c;
+    }
+    @media (max-width: 700px) {
+      .product { grid-template-columns: 1fr; padding: 20px; }
+      h1 { font-size: 30px; }
+    }
+  </style>
+</head>
+<body>
+  <header>Phone Store</header>
+
+  <main>
+    <section class="product">
+      <div>
+        <img
+          src="image/semsung galaxy s25.png"
+          alt="iPhone 15 Pro">
+      </div>
+
+      <div>
+        <h1>one plus 12</h1>
+        <p>Powerful performance with a titanium design and advanced camera system.</p>
+        <div class="price">$699</div>
+
+        <form id="purchaseForm">
+          <label for="storage">Storage</label>
+          <select id="storage">
+            <option value="999">128GB - $699</option>
+            <option value="1099">256GB - $1,599</option>
+            <option value="1299">512GB - $1,999</option>
+            <option value="1499">1TB - $2,499</option>
+          </select>
+
+          <label for="color">Color</label>
+          <select id="color">
+            <option>pink Titanium</option>
+            <option>Blue Titanium</option>
+            <option>White Titanium</option>
+            <option>Black Titanium</option>
+          </select>
+
+          <label for="quantity">Quantity</label>
+          <input id="quantity" type="number" min="1" max="10" values="1">
+          <div id="message"></div>
+          <a href="adddress page.html"> purchase product</a>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const form = document.getElementById("purchaseForm");
+    const storage = document.getElementById("storage");
+    const quantity = document.getElementById("quantity");
+    const message = document.getElementById("message");
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const total = Number(storage.value) * Number(quantity.value);
+      message.textContent = `thank you for a purchase and add for a product`;
+      message.style.display = "block";
+    });
+  </script>
+</body>
+</html>
