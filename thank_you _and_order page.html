@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Thank you | Phone Store</title>
+	<style>
+		:root {
+			--ink: #17212b;
+			--muted: #64717d;
+			--paper: #fffdf8;
+			--white: #ffffff;
+			--line: #dce5e9;
+			--aqua: #19b8b0;
+			--aqua-dark: #087b78;
+			--wash: #eaf7f4;
+			--gold: #f4c44e;
+		}
+
+		* { box-sizing: border-box; }
+
+		body {
+			margin: 0;
+			min-height: 100vh;
+			color: var(--ink);
+			font-family: Georgia, "Times New Roman", serif;
+			background: #d7eeeb;
+			background-image: linear-gradient(135deg, #d7eeeb 0%, #f8f4e8 56%, #f5dca2 100%);
+		}
+
+		header {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			max-width: 1120px;
+			margin: 0 auto;
+			padding: 24px 28px;
+		}
+
+		.brand { color: var(--ink); font-size: 1.35rem; font-weight: 700; letter-spacing: .02em; text-decoration: none; }
+		.secure { color: var(--aqua-dark); font: 700 .76rem/1.2 Arial, sans-serif; letter-spacing: .1em; text-transform: uppercase; }
+
+		main {
+			display: grid;
+			grid-template-columns: minmax(0, 1.15fr) minmax(320px, .85fr);
+			max-width: 1040px;
+			margin: 28px auto 70px;
+			overflow: hidden;
+			background: var(--paper);
+			border: 1px solid rgba(23, 33, 43, .08);
+			box-shadow: 0 24px 60px rgba(37, 79, 79, .16);
+		}
+
+		.confirmation { padding: 62px; }
+		.eyebrow { margin: 0 0 14px; color: var(--aqua-dark); font: 700 .76rem/1.2 Arial, sans-serif; letter-spacing: .14em; text-transform: uppercase; }
+		h1 { max-width: 510px; margin: 0 0 18px; font-size: clamp(2.65rem, 5vw, 4.8rem); line-height: .96; }
+		.intro { max-width: 470px; margin: 0 0 38px; color: var(--muted); font: 1rem/1.7 Arial, sans-serif; }
+
+		.order-card { padding: 24px 0 0; border-top: 1px solid var(--line); }
+		.order-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 12px; }
+		.order-heading h2 { margin: 0; font-size: 1.4rem; }
+		.order-id { color: var(--aqua-dark); font: 700 .8rem Arial, sans-serif; }
+		.order-row { display: flex; justify-content: space-between; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--line); font: .94rem Arial, sans-serif; }
+		.order-row span { color: var(--muted); }
+		.order-row strong { text-align: right; }
+		.order-row.total { padding-top: 22px; border-bottom: 0; font-size: 1.15rem; }
+		.order-row.total strong { color: var(--aqua-dark); font-size: 1.4rem; }
+
+		.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 25px; }
+		button, .shop-link { min-height: 46px; padding: 13px 20px; border-radius: 3px; font: 700 .88rem Arial, sans-serif; cursor: pointer; text-align: center; text-decoration: none; }
+		button { border: 0; background: var(--aqua); color: var(--white); }
+		button:hover { background: var(--aqua-dark); }
+		.shop-link { border: 1px solid var(--aqua); color: var(--aqua-dark); background: transparent; }
+		.shop-link:hover { background: var(--wash); }
+
+		.details { padding: 52px 42px; background: var(--wash); border-left: 1px solid var(--line); }
+		.success-mark { display: grid; place-items: center; width: 72px; height: 72px; margin-bottom: 28px; border-radius: 50%; background: var(--gold); color: var(--ink); font: 700 2rem Arial, sans-serif; }
+		.details h2 { margin: 0 0 12px; font-size: 2rem; }
+		.details-intro { margin: 0 0 32px; color: var(--muted); font: .93rem/1.6 Arial, sans-serif; }
+		.detail-block { padding: 20px 0; border-top: 1px solid rgba(8, 123, 120, .2); }
+		.detail-label { margin: 0 0 8px; color: var(--aqua-dark); font: 700 .72rem Arial, sans-serif; letter-spacing: .1em; text-transform: uppercase; }
+		.detail-block p:last-child { margin: 0; font: .94rem/1.55 Arial, sans-serif; }
+		.note { margin-top: 25px; padding: 16px; background: var(--white); color: var(--muted); font: .82rem/1.5 Arial, sans-serif; }
+
+		@media print {
+			body { background: white; }
+			header { padding-top: 0; }
+			main { margin: 0 auto; box-shadow: none; }
+			.actions { display: none; }
+		}
+
+		@media (max-width: 760px) {
+			header { padding: 20px; }
+			.secure { font-size: .65rem; }
+			main { display: block; margin: 8px 16px 40px; }
+			.confirmation { padding: 38px 26px; }
+			.details { padding: 40px 26px; border-top: 1px solid var(--line); border-left: 0; }
+		}
+
+		@media (max-width: 420px) {
+			.order-heading { align-items: flex-start; flex-direction: column; gap: 7px; }
+			.actions > * { flex: 1 1 100%; }
+		}
+	</style>
+</head>
+<body>
+	<header>
+		<a class="brand" href="new_project.html">Phone Store</a>
+		<span class="secure">Order confirmed</span>
+	</header>
+	<br>
+	<main>
+		<section class="confirmation" aria-labelledby="thank-you-title">
+			<p class="eyebrow">Thank you for your purchase</p>
+			<h1 id="thank-you-title">Your new phone is on its way.</h1>
+			<p class="intro">We have received your order and payment. A confirmation has been prepared for your records, and we will update you when your package ships.</p>
+
+			<div class="order-card" aria-label="Order summary">
+				<div class="order-heading">
+					<h2>Order summary</h2>
+					<span class="order-id">#PD-2608-009</span>
+				</div>
+				<div class="order-row"><span>Product</span><strong>Samsung Galaxy S25 Ultra</strong></div>
+				<div class="order-row"><span>Quantity</span><strong>1</strong></div>
+				<div class="order-row"><span>Payment</span><strong>UPI · Paid</strong></div>
+				<div class="order-row total"><span>Total paid</span><strong>₹69,999</strong></div>
+			</div>
+
+			<div class="actions">
+				<button type="button" onclick="window.print()">Print order</button>
+				<a class="shop-link" href="new_project.html">Continue shopping</a>
+			</div>
+		</section>
+
+		<aside class="details" aria-labelledby="delivery-title">
+			<div class="success-mark" aria-hidden="true">✓</div>
+			<h2 id="delivery-title">Delivery details</h2>
+			<p class="details-intro">Estimated delivery: <strong>September 1–3, 2026</strong></p>
+
+			<div class="detail-block">
+				<p class="detail-label">Delivering to</p>
+				<p>Yagnik Sanchala<br>17,shreenath row house<br>amroli,surat,gujrat-394107<br>India</p>
+			</div>
+			<div class="detail-block">
+				<p class="detail-label">Need help?</p>
+				<p>Contact us at ysanchala698@gmail.com</p>
+			</div>
+			<p class="note">thank you for a ditails and shopping and your order sucessfuly</p>
+		</aside>
+	</main>
+</body>
+<script>
+	const checkout = JSON.parse(sessionStorage.getItem('checkout') || '{}');
+	const order = checkout.order;
+	if (order) {
+		document.querySelector('.order-id').textContent = `#${order.id}`;
+		document.querySelector('.order-row:nth-of-type(2) strong').textContent = order.product.name;
+		document.querySelector('.order-row.total strong').textContent = `₹${Number(order.payment.amount).toLocaleString('en-IN')}`;
+		const address = order.address;
+		document.querySelector('.details .detail-block p:last-child').innerHTML = `${address.firstName} ${address.lastName}<br>${address.address}<br>${address.country}, ${address.state} - ${address.postalCode}<br>India`;
+	}
+</script>
+</html>

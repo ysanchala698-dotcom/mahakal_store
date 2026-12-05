@@ -1,145 +1,285 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Simple Login</title>
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Sign in page</title>
+	<style>
+		:root {
+			--primary: #5b5cf0;
+			--primary-dark: #4546c8;
+			--text: #20243a;
+			--muted: #777b91;
+			--border: #dfe2ec;
+			--error: #c93636;
+		}
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: Arial, sans-serif;
-      background: linear-gradient(135deg, #eef2ff, #c7d2fe, #ddd6fe);
-      color: #1f2937;
-    }
+		* { box-sizing: border-box; }
 
-    .login-card {
-      width: 100%;
-      max-width: 380px;
-      padding: 32px 28px;
-      background: rgba(255, 255, 255, 0.95);
-      border-radius: 16px;
-      box-shadow: 0 20px 45px rgba(79, 70, 229, 0.15);
-    }
+		body {
+			margin: 0;
+			min-height: 100vh;
+			display: grid;
+			place-items: center;
+			padding: 24px;
+			font-family: Inter, Arial, sans-serif;
+			color: var(--text);
+			background:
+				radial-gradient(circle at 15% 15%, rgba(91, 92, 240, 0.14), transparent 28%),
+				radial-gradient(circle at 85% 85%, rgba(114, 205, 255, 0.18), transparent 30%),
+				#f5f6fb;
+		}
 
-    h1 {
-      margin: 0 0 8px;
-      text-align: center;
-      font-size: 2rem;
-      color: #312e81;
-    }
+		.login-card {
+			width: min(100%, 430px);
+			padding: 38px;
+			background: rgba(255, 255, 255, 0.96);
+			border: 1px solid rgba(255, 255, 255, 0.8);
+			border-radius: 22px;
+			box-shadow: 0 24px 60px rgba(45, 50, 90, 0.14);
+		}
 
-    .subtitle {
-      margin: 0 0 24px;
-      text-align: center;
-      color: #6b7280;
-      font-size: 0.95rem;
-    }
+		.brand {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			gap: 10px;
+			margin-bottom: 24px;
+		}
 
-    .field {
-      margin-bottom: 18px;
-    }
+		.brand-mark {
+			width: 42px;
+			height: 42px;
+			display: grid;
+			place-items: center;
+			border-radius: 12px;
+			background: var(--primary);
+			color: white;
+			font-size: 22px;
+			font-weight: 800;
+		}
 
-    label {
-      display: block;
-      margin-bottom: 8px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: #374151;
-    }
+		h1 {
+			margin: 0;
+			font-size: 24px;
+		}
 
-    input {
-      width: 100%;
-      padding: 12px 14px;
-      border: 1px solid #d1d5db;
-      border-radius: 10px;
-      font-size: 1rem;
-      outline: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
+		.intro {
+			margin: 0 0 26px;
+			text-align: center;
+			color: var(--muted);
+		}
 
-    input:focus {
-      border-color: #6366f1;
-      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
-    }
+		.field {
+			margin-bottom: 18px;
+		}
 
-    .row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin: 8px 0 20px;
-      font-size: 0.9rem;
-      color: #4b5563;
-    }
+		label {
+			display: block;
+			margin-bottom: 8px;
+			font-size: 14px;
+			font-weight: 700;
+		}
 
-    .row a {
-      color: #4f46e5;
-      text-decoration: none;
-    }
+		input {
+			width: 100%;
+			height: 48px;
+			padding: 0 14px;
+			border: 1px solid var(--border);
+			border-radius: 10px;
+			font: inherit;
+			color: var(--text);
+			outline: none;
+			transition: border-color 0.2s, box-shadow 0.2s;
+		}
 
-    .login-btn {
-      width: 100%;
-      padding: 12px;
-      border: none;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #4f46e5, #7c3aed);
-      color: #fff;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: opacity 0.2s ease;
-    }
+		input:focus {
+			border-color: var(--primary);
+			box-shadow: 0 0 0 4px rgba(91, 92, 240, 0.12);
+		}
 
-    .login-btn:hover {
-      opacity: 0.95;
-    }
+		.password-wrap {
+			position: relative;
+		}
 
-    .signup {
-      margin-top: 18px;
-      text-align: center;
-      color: #4b5563;
-      font-size: 0.92rem;
-    }
+		.password-wrap input { padding-right: 64px; }
 
-    .signup a {
-      color: #4f46e5;
-      text-decoration: none;
-      font-weight: 600;
-    }
-  </style>
+		.toggle-password {
+			position: absolute;
+			right: 12px;
+			top: 50%;
+			border: none;
+			background: transparent;
+			color: var(--primary);
+			font: 700 12px Inter, Arial, sans-serif;
+			cursor: pointer;
+			transform: translateY(-50%);
+		}
+
+		.options {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			margin: 4px 0 20px;
+			font-size: 14px;
+		}
+
+		.remember {
+			display: flex;
+			align-items: center;
+			gap: 8px;
+		}
+
+		a {
+			color: var(--primary);
+			text-decoration: none;
+			font-weight: 700;
+		}
+
+		a:hover { text-decoration: underline; }
+
+		button[type="submit"] {
+			width: 100%;
+			height: 48px;
+			border: none;
+			border-radius: 10px;
+			background: linear-gradient(135deg, var(--primary), #7375ff);
+			color: white;
+			font: 800 15px Inter, Arial, sans-serif;
+			cursor: pointer;
+			transition: transform 0.2s, opacity 0.2s;
+		}
+
+		button[type="submit"]:hover {
+			transform: translateY(-1px);
+			opacity: 0.96;
+		}
+
+		button[type="submit"]:disabled {
+			cursor: wait;
+			opacity: 0.65;
+		}
+
+		.message {
+			min-height: 21px;
+			margin: 14px 0 0;
+			text-align: center;
+			color: var(--error);
+			font-size: 14px;
+		}
+
+		.message.success { color: #18794e; }
+
+		.signup {
+			margin: 18px 0 0;
+			text-align: center;
+			color: var(--muted);
+			font-size: 14px;
+		}
+
+		@media (max-width: 480px) {
+			body { padding: 16px; }
+			.login-card { padding: 28px 20px; }
+		}
+	</style>
 </head>
 <body>
-  <div class="login-card">
-    <h1>Login</h1>
-    <p class="subtitle">Welcome back! Please sign in.</p>
+	<main class="login-card">
+		<div class="brand">
+			<div class="brand-mark">Y</div>
+			<h1>Yagnik Mobile</h1>
+		</div>
 
-    <form>
-      <div class="field">
-        <label for="email">Email</label>
-        <input id="email" type="email" placeholder="Enter your email" />
-      </div>
+		<p class="intro">Welcome back! Please sign in to continue.</p>
 
-      <div class="field">
-        <label for="password">Password</label>
-        <input id="password" type="password" placeholder="Enter your password" />
-      </div>
+		<form id="loginForm" novalidate>
+			<div class="field">
+				<label for="email">Email address</label>
+				<input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+			</div>
 
-      <div class="row">
-        <label><input type="checkbox" /> Remember me</label>
-        <a href="forget.html">Forgot password?</a>
-      </div>
+			<div class="field">
+				<label for="password">Password</label>
+				<div class="password-wrap">
+					<input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" minlength="1" required>
+					<button id="togglePassword" class="toggle-password" type="button" aria-label="Show password">Show</button>
+				</div>
+			</div>
 
-      <button submit class="login-btn">Sign In</button>
+			<div class="options">
+				<label class="remember" for="remember">
+					<input id="remember" name="remember" type="checkbox">
+					<span>Remember me</span>
+				</label>
+				<a href="forget.html">Forgot password?</a>
+			</div>
 
-      <p class="signup">Don't have an account? <a href="#">Sign up</a></p>
-    </form>
-  </div>
+			<button> <a href="adddress page.html" class="btn btn-primary">Sign in</a></button>
+			<p id="message" class="message" role="alert" aria-live="polite"></p>
+		</form>
+
+		<p class="signup">New customer? <a href="signup.html">Create an account</a></p>
+	</main>
+
+	<script src="store-api.js"></script>
+	<script>
+		const form = document.getElementById('loginForm');
+		const emailInput = document.getElementById('email');
+		const passwordInput = document.getElementById('password');
+		const rememberInput = document.getElementById('remember');
+		const togglePassword = document.getElementById('togglePassword');
+		const submitButton = document.getElementById('submitButton');
+		const message = document.getElementById('message');
+
+		emailInput.value = localStorage.getItem('rememberedEmail') || '';
+		rememberInput.checked = Boolean(localStorage.getItem('rememberedEmail'));
+
+		togglePassword.addEventListener('click', () => {
+			const show = passwordInput.type === 'password';
+			passwordInput.type = show ? 'text' : 'password';
+			togglePassword.textContent = show ? 'Hide' : 'Show';
+			togglePassword.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+		});
+
+		form.addEventListener('submit', async (event) => {
+			event.preventDefault();
+			message.textContent = '';
+			message.className = 'message';
+
+			if (!form.checkValidity()) {
+				form.reportValidity();
+				return;
+			}
+
+			submitButton.disabled = true;
+			submitButton.textContent = 'Signing in...';
+
+			try {
+				const result = await StoreAPI.request('/api/auth/login', {
+					email: emailInput.value.trim(),
+					password: passwordInput.value
+				});
+
+				if (rememberInput.checked) {
+					localStorage.setItem('rememberedEmail', emailInput.value.trim());
+				} else {
+					localStorage.removeItem('rememberedEmail');
+				}
+
+				sessionStorage.setItem('currentUser', JSON.stringify(result.user));
+				message.textContent = 'Signed in successfully.';
+				message.className = 'message success';
+
+				setTimeout(() => {
+					window.location.href = 'new_project.html';
+				}, 700);
+			} catch (error) {
+				message.textContent = error.message;
+			} finally {
+				submitButton.disabled = false;
+				submitButton.textContent = 'Sign in';
+			}
+		});
+	</script>
 </body>
 </html>

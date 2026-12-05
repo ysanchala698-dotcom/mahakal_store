@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Send code</title>
+	<style>
+		* { box-sizing: border-box; }
+		body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; font-family: Arial, sans-serif; background: linear-gradient(135deg, #e8fff7, #d9e9ff); color: #172033; }
+		.card { width: min(100%, 420px); padding: 32px; border-radius: 18px; background: #fff; box-shadow: 0 20px 50px #17203324; }
+		h1 { margin: 0 0 10px; color: #01352f; }
+		p { color: #244b81; line-height: 1.5; }
+		label { display: block; margin: 24px 0 8px; font-weight: 700; }
+		input { width: 100%; padding: 13px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 1rem; }
+		input:focus { outline: 3px solid #012f1244; border-color: #128c7e; }
+		button { width: 100%; margin-top: 18px; padding: 13px; border: 0; border-radius: 10px; background: #128c7e; color: #fff; font-size: 1rem; font-weight: 700; cursor: pointer; }
+		button:disabled { opacity: .6; cursor: wait; }
+		#message { min-height: 24px; margin-bottom: 0; color: #b42318; }
+		#message.success { color: #012816; }
+	</style>
+</head>
+<body>
+	<main class="card">
+		<h1>Reset your password</h1>
+		<p>Enter your WhatsApp number with the country code. We will send a six-digit verification code.</p>
+		<form id="phoneForm">
+			<label for="phone">WhatsApp number</label>
+			<input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+919876543210" required>
+			<p id="message" role="status" aria-live="polite"></p>
+			<button type="submit">Send code on WhatsApp</button>
+		</form>
+	</main>
+	<script>
+		const form = document.getElementById('phoneForm');
+		const phoneInput = document.getElementById('phone');
+		const message = document.getElementById('message');
+
+		form.addEventListener('submit', async (event) => {
+			event.preventDefault();
+			const phone = phoneInput.value.trim().replace(/[\s()-]/g, '');
+			message.className = '';
+			message.textContent = '';
+
+			if (!/^\+[1-9]\d{7,14}$/.test(phone)) {
+				message.textContent = 'Use international format, for example +919876543210.';
+				return;
+			}
+
+			const button = form.querySelector('button');
+			button.disabled = true;
+			try {
+				const response = await fetch('/api/auth/send-whatsapp-otp', {
+					method: 'POST',
+					headers: { 'Content-Type': 'application/json' },
+					body: JSON.stringify({ phone })
+				});
+				if (!response.ok) throw new Error('send failed');
+				const result = await response.json();
+				sessionStorage.setItem('otpPhone', phone);
+				sessionStorage.setItem('otpDevelopmentCode', result.developmentCode || '');
+				message.className = 'success';
+				message.textContent = `Code sent. Development code: ${result.developmentCode || 'check WhatsApp'}`;
+				window.location.href = 'OTP page.html';
+			} catch (error) {
+				message.textContent = 'The code could not be sent. Start the backend and try again.';
+				button.disabled = false;
+			}
+		});
+	</script>
+</body>
+</html>
+

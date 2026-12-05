@@ -196,10 +196,10 @@
           <h1 class="otp-title">OTP Verification</h1>
           <p class="otp-subtitle">
             We sent a 6-digit code to<br />
-            <strong>+91 </strong>
+            <strong id="phoneLabel">your WhatsApp number</strong>
           </p>
 
-          <form>
+          <form id="otpForm">
             <div class="otp-boxes">
               <input class="otp-input" type="text" maxlength="1" inputmode="numeric" aria-label="Digit 1" />
               <input class="otp-input" type="text" maxlength="1" inputmode="numeric" aria-label="Digit 2" />
@@ -210,9 +210,10 @@
             </div>
 
             <div class="otp-actions">
-              <button type="submit" class="btn btn-primary-custom">Verify</button>
-              <button type="button" class="btn btn-secondary-custom">Resend</button>
+              <button type="submit" class="btn-primary-custom">Verify code</button>
+              <a href="forget.html" class="btn-secondary-custom">Change number</a>
             </div>
+            <p id="otpMessage" class="resend" role="status" aria-live="polite"></p>
           </form>
 
           <p class="resend">
@@ -227,10 +228,34 @@
     <script>
       const otpForm = document.getElementById('otpForm');
       const otpInputs = document.querySelectorAll('.otp-input');
+      const otpMessage = document.getElementById('otpMessage');
+      const phone = sessionStorage.getItem('otpPhone');
+      const developmentCode = sessionStorage.getItem('otpDevelopmentCode');
+      const phoneLabel = document.getElementById('phoneLabel');
+
+      if (phone) phoneLabel.textContent = phone;
+      if (developmentCode) otpMessage.textContent = `Development OTP: ${developmentCode}`;
 
       otpForm.addEventListener('submit', function (event) {
         event.preventDefault();
-        window.location.href = 'index.html';
+        const code = Array.from(otpInputs).map((input) => input.value).join('');
+        if (!/^\d{6}$/.test(code) || !phone) {
+          otpMessage.textContent = 'Enter the six-digit code sent to your WhatsApp number.';
+          return;
+        }
+
+        fetch('/api/auth/verify-whatsapp-otp', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ phone, code })
+        }).then((response) => {
+          if (!response.ok) throw new Error('verification failed');
+          sessionStorage.removeItem('otpPhone');
+          sessionStorage.removeItem('otpDevelopmentCode');
+          window.location.href = 'new_project.html';
+        }).catch(() => {
+          otpMessage.textContent = 'That code is invalid or expired.';
+        });
       });
 
       otpInputs.forEach((input, index) => {

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Create Account</title>
+	<style>
+		* {
+			box-sizing: border-box;
+		}
+
+		body {
+			margin: 0;
+			min-height: 100vh;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			padding: 24px;
+			font-family: Arial, sans-serif;
+			background: linear-gradient(135deg, #eef2ff, #c7d2fe, #ddd6fe);
+			color: #1f2937;
+		}
+
+		.signup-card {
+			width: 100%;
+			max-width: 430px;
+			padding: 32px 28px;
+			background: rgba(255, 255, 255, 0.96);
+			border-radius: 16px;
+			box-shadow: 0 20px 45px rgba(79, 70, 229, 0.15);
+		}
+
+		.brand {
+			margin: 0 0 8px;
+			text-align: center;
+			font-size: 2rem;
+			color: #312e81;
+		}
+
+		.subtitle {
+			margin: 0 0 24px;
+			text-align: center;
+			color: #6b7280;
+			font-size: 0.95rem;
+		}
+
+		.field {
+			margin-bottom: 17px;
+		}
+
+		label {
+			display: block;
+			margin-bottom: 8px;
+			font-size: 0.9rem;
+			font-weight: 600;
+			color: #374151;
+		}
+
+		input[type="text"],
+		input[type="email"],
+		input[type="tel"],
+		input[type="password"] {
+			width: 100%;
+			padding: 12px 14px;
+			border: 1px solid #d1d5db;
+			border-radius: 10px;
+			font-size: 1rem;
+			outline: none;
+			transition: border-color 0.2s ease, box-shadow 0.2s ease;
+		}
+
+		input:focus {
+			border-color: #6366f1;
+			box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+		}
+
+		.terms {
+			display: flex;
+			align-items: flex-start;
+			gap: 8px;
+			margin: 4px 0 20px;
+			color: #4b5563;
+			font-size: 0.88rem;
+			font-weight: 400;
+			line-height: 1.4;
+		}
+
+		.terms input {
+			width: 16px;
+			height: 16px;
+			margin: 2px 0 0;
+			accent-color: #4f46e5;
+			flex: 0 0 auto;
+		}
+
+		.terms a,
+		.login-link a {
+			color: #4f46e5;
+			text-decoration: none;
+			font-weight: 600;
+		}
+
+		.signup-btn {
+			width: 100%;
+			padding: 12px;
+			border: none;
+			border-radius: 10px;
+			background: linear-gradient(135deg, #4f46e5, #7c3aed);
+			color: #fff;
+			font-size: 1rem;
+			font-weight: 700;
+			cursor: pointer;
+			transition: opacity 0.2s ease, transform 0.2s ease;
+		}
+
+		.signup-btn:hover {
+			opacity: 0.95;
+			transform: translateY(-1px);
+		}
+
+		.signup-btn:focus-visible,
+		a:focus-visible,
+		input:focus-visible {
+			outline: 3px solid rgba(99, 102, 241, 0.35);
+			outline-offset: 2px;
+		}
+
+		.message {
+			min-height: 20px;
+			margin: 12px 0 0;
+			text-align: center;
+			color: #b91c1c;
+			font-size: 0.9rem;
+		}
+
+		.login-link {
+			margin: 18px 0 0;
+			text-align: center;
+			color: #4b5563;
+			font-size: 0.92rem;
+		}
+
+		@media (max-width: 480px) {
+			body {
+				padding: 16px;
+			}
+
+			.signup-card {
+				padding: 26px 20px;
+			}
+		}
+	</style>
+</head>
+<body>
+	<main class="signup-card">
+		<h1 class="brand">sign up </h1>
+		<p class="subtitle">welcome to yagnik mobile store.</p>
+
+		<form id="signupForm" novalidate>
+			<div class="field">
+				<label for="fullName">Full name</label>
+				<input id="fullName" name="fullName" type="text" placeholder="Enter your full name" autocomplete="name" required />
+			</div>
+
+			<div class="field">
+				<label for="email">Email address</label>
+				<input id="email" name="email" type="email" placeholder="Enter your email" autocomplete="email" required />
+			</div>
+
+			<div class="field">
+				<label for="phone">Phone number</label>
+				<input id="phone" name="phone" type="tel" placeholder="Enter your phone number" autocomplete="tel" pattern="[0-9 +()-]{7,}" required />
+			</div>
+
+			<div class="field">
+				<label for="password">Password</label>
+				<input id="password" name="password" type="password" placeholder="Create a password" autocomplete="new-password" minlength="8" required />
+			</div>
+
+			<div class="field">
+				<label for="confirmPassword">Confirm password</label>
+				<input id="confirmPassword" name="confirmPassword" type="password" placeholder="Re-enter your password" autocomplete="new-password" minlength="8" required />
+			</div>
+
+			<label class="terms" for="terms">
+				<input id="terms" name="terms" type="checkbox" required />
+				<span>I agree to the <a href="#">terms and conditions</a>.</span>
+			</label>
+
+			<button class="signup-btn" type="submit">Create Account</button>
+			<p id="formMessage" class="message" role="alert" aria-live="polite"></p>
+			<p class="login-link">Already have an account? <a href="login.html">Sign in</a></p>
+		</form>
+	</main>
+
+	<script src="store-api.js"></script>
+	<script>
+		const signupForm = document.getElementById('signupForm');
+		const password = document.getElementById('password');
+		const confirmPassword = document.getElementById('confirmPassword');
+		const formMessage = document.getElementById('formMessage');
+
+		signupForm.addEventListener('submit', function (event) {
+			event.preventDefault();
+			formMessage.textContent = '';
+			formMessage.style.color = '#b91c1c';
+
+			if (!signupForm.checkValidity()) {
+				signupForm.reportValidity();
+				return;
+			}
+
+			if (password.value !== confirmPassword.value) {
+				formMessage.textContent = 'Passwords do not match.';
+				confirmPassword.focus();
+				return;
+			}
+
+			StoreAPI.request('/api/auth/signup', {
+				fullName: document.getElementById('fullName').value.trim(),
+				email: document.getElementById('email').value.trim(),
+				phone: document.getElementById('phone').value.trim(),
+				password: password.value
+			}).then(() => {
+				formMessage.style.color = '#15803d';
+				formMessage.textContent = 'Account created. You can sign in now.';
+				signupForm.reset();
+			}).catch((error) => {
+				formMessage.textContent = error.message;
+			});
+		});
+	</script>
+</body>
+</html>

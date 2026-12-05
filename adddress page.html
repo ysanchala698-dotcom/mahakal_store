@@ -167,7 +167,7 @@
           </div>
         </div>
 
-        <button type="submit">Continue to payment</button>
+      <button type="submit">Save address and continue</button>
         <div id="message" role="status"></div>
       </form>
     </section>
@@ -179,9 +179,14 @@
 
     form.addEventListener("submit", function (event) {
       event.preventDefault();
-      message.textContent = "Address saved. You can continue to payment.";
+      const address = Object.fromEntries(new FormData(form));
+      const checkout = StoreAPI.getCheckout();
+      StoreAPI.saveCheckout({ ...checkout, address });
+      message.textContent = "Address saved. Opening payment.";
       message.style.display = "block";
+      window.location.href = "payment.html";
     });
   </script>
+  <script src="store-api.js"></script>
 </body>
 </html>

@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f5f7">
+  <title>Yagnik Mobile Store</title>
+  <style>
+    :root {
+      --ink: #17171a;
+      --muted: #6d6d73;
+      --line: #e5e5e8;
+      --surface: #ffffff;
+      --wash: #f5f5f7;
+      --blue: #0071e3;
+      --blue-dark: #0061c9;
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--surface);
+    }
+
+    a { color: inherit; }
+
+    .topbar {
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 20px;
+      color: #d7d7dc;
+      background: #1d1d1f;
+      font-size: 12px;
+      letter-spacing: .02em;
+    }
+
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, .88);
+      border-bottom: 1px solid rgba(0, 0, 0, .06);
+      backdrop-filter: blur(18px);
+    }
+
+    nav {
+      max-width: 1180px;
+      height: 68px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -.03em;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      color: white;
+      background: var(--ink);
+    }
+
+    .brand-mark svg { width: 18px; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .nav-links a:hover { color: var(--blue); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-button {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      color: var(--ink);
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .icon-button:hover { background: var(--wash); }
+
+    .icon-button svg { width: 20px; height: 20px; }
+
+    .cart-count {
+      position: absolute;
+      width: 17px;
+      height: 17px;
+      display: grid;
+      place-items: center;
+      margin: -27px 0 0 20px;
+      color: white;
+      border: 2px solid white;
+      border-radius: 50%;
+      background: var(--blue);
+      font-size: 9px;
+      font-weight: 800;
+    }
+
+    .hero {
+      max-width: 1180px;
+      min-height: 540px;
+      margin: 24px auto;
+      padding: 64px;
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      align-items: center;
+      overflow: hidden;
+      border-radius: 28px;
+      background: linear-gradient(135deg, #eff1f4 0%, #dfe4ea 100%);
+    }
+
+    .hero-copy { position: relative; z-index: 2; }
+
+    .eyebrow {
+      margin: 0 0 14px;
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 520px;
+      margin: 0;
+      font-size: clamp(48px, 6vw, 76px);
+      line-height: .94;
+      letter-spacing: -.07em;
+    }
+
+    .hero-copy p {
+      max-width: 470px;
+      margin: 22px 0 28px;
+      color: #5f6268;
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .button {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 21px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 750;
+      text-decoration: none;
+      transition: .2s ease;
+    }
+
+    .button-primary {
+      color: white;
+      background: var(--blue);
+    }
+
+    .button-primary:hover {
+      background: var(--blue-dark);
+      transform: translateY(-2px);
+    }
+
+    .button-secondary {
+      border-color: #cbd0d6;
+      background: rgba(255, 255, 255, .5);
+    }
+
+    .button-secondary:hover { background: white; }
+
+    .hero-visual {
+      height: 100%;
+      min-height: 410px;
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+
+    .hero-visual::before {
+      content: "";
+      position: absolute;
+      width: 390px;
+      height: 390px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .72);
+      box-shadow: 0 30px 80px rgba(65, 76, 89, .12);
+    }
+
+    .hero-visual img {
+      width: min(92%, 470px);
+      max-height: 455px;
+      position: relative;
+      z-index: 1;
+      object-fit: contain;
+      filter: drop-shadow(0 32px 30px rgba(44, 49, 55, .22));
+      transform: rotate(-3deg);
+    }
+
+    .section {
+      max-width: 1180px;
+      margin: 84px auto 0;
+      padding: 0 24px;
+    }
+
+    .section-heading {
+      margin-bottom: 28px;
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: clamp(32px, 4vw, 46px);
+      letter-spacing: -.055em;
+    }
+
+    .section-heading p {
+      margin: 8px 0 0;
+      color: var(--muted);
+    }
+
+    .view-all {
+      flex: 0 0 auto;
+      color: var(--blue);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .product-card {
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: white;
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 45px rgba(20, 20, 25, .09);
+    }
+
+    .product-image {
+      height: 280px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      background: var(--wash);
+    }
+
+    .product-image img {
+      width: 82%;
+      height: 82%;
+      object-fit: contain;
+      filter: drop-shadow(0 16px 16px rgba(42, 43, 46, .12));
+      transition: transform .25s ease;
+    }
+
+    .product-card:hover .product-image img { transform: scale(1.035); }
+
+    .badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      padding: 7px 9px;
+      color: #9a3b49;
+      border-radius: 999px;
+      background: #fff;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, .06);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .product-info {
+      padding: 18px;
+    }
+
+    .product-category {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .product-name {
+      min-height: 44px;
+      margin: 7px 0 4px;
+      font-size: 18px;
+      line-height: 1.25;
+      letter-spacing: -.025em;
+    }
+
+    .product-price {
+      margin: 0 0 15px;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .product-actions {
+      display: grid;
+      grid-template-columns: 1fr 42px;
+      gap: 8px;
+    }
+
+    .details-button,
+    .add-button {
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .details-button {
+      color: var(--ink);
+      border: 1px solid var(--line);
+      background: white;
+      text-decoration: none;
+    }
+
+    .add-button {
+      color: white;
+      border: 0;
+      background: var(--ink);
+    }
+
+    .add-button:hover { background: var(--blue); }
+    .add-button svg { width: 17px; }
+
+    .benefits {
+      max-width: 1132px;
+      margin: 84px auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--line);
+    }
+
+    .benefit {
+      min-height: 150px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 28px;
+      background: white;
+    }
+
+    .benefit-icon {
+      width: 46px;
+      height: 46px;
+      flex: 0 0 46px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: var(--blue);
+      background: #edf5ff;
+    }
+
+    .benefit-icon svg { width: 21px; }
+    .benefit h3 { margin: 0 0 5px; font-size: 15px; }
+    .benefit p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+
+    footer {
+      margin-top: 20px;
+      border-top: 1px solid var(--line);
+      background: var(--wash);
+    }
+
+    .footer-inner {
+      max-width: 1180px;
+      min-height: 130px;
+      margin: 0 auto;
+      padding: 28px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .footer-links { display: flex; gap: 22px; }
+    .footer-links a { text-decoration: none; }
+    .footer-links a:hover { color: var(--ink); }
+
+    .menu-button { display: none; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      z-index: 100;
+      padding: 13px 18px;
+      color: white;
+      border-radius: 999px;
+      background: var(--ink);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, .18);
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, 20px);
+      transition: .25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    :focus-visible {
+      outline: 3px solid rgba(0, 113, 227, .28);
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 980px) {
+      .hero {
+        min-height: 500px;
+        margin: 16px;
+        padding: 44px;
+      }
+
+      .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .benefits { margin-inline: 24px; }
+    }
+
+    @media (max-width: 760px) {
+      .topbar { display: none; }
+      nav { height: 62px; padding-inline: 16px; }
+      .nav-links {
+        position: absolute;
+        top: 62px;
+        left: 0;
+        right: 0;
+        display: none;
+        padding: 18px;
+        border-bottom: 1px solid var(--line);
+        background: white;
+      }
+      .nav-links.open { display: grid; gap: 14px; }
+      .nav-actions .search-button { display: none; }
+      .menu-button { display: grid; }
+
+      .hero {
+        min-height: auto;
+        margin: 12px;
+        padding: 42px 24px 12px;
+        grid-template-columns: 1fr;
+        text-align: center;
+        border-radius: 20px;
+      }
+
+      .hero-copy p { margin-inline: auto; }
+      .hero-actions { justify-content: center; }
+      .hero-visual { min-height: 330px; }
+      .hero-visual::before { width: 280px; height: 280px; }
+      .hero-visual img { width: min(86%, 340px); max-height: 330px; }
+
+      .section { margin-top: 58px; padding-inline: 12px; }
+      .section-heading { padding-inline: 4px; }
+      .product-grid { gap: 10px; }
+      .product-image { height: 210px; }
+      .product-info { padding: 13px; }
+      .product-name { min-height: 42px; font-size: 16px; }
+
+      .benefits {
+        margin: 58px 12px;
+        grid-template-columns: 1fr;
+      }
+
+      .benefit { min-height: 112px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+
+    @media (max-width: 420px) {
+      .brand { font-size: 15px; }
+      .brand-mark { width: 30px; height: 30px; }
+      h1 { font-size: 48px; }
+      .hero-copy p { font-size: 15px; }
+      .hero-actions { flex-direction: column; }
+      .hero-actions .button { width: 100%; }
+      .product-image { height: 180px; }
+      .product-category { font-size: 9px; }
+      .product-name { min-height: 40px; font-size: 14px; }
+      .product-price { font-size: 13px; }
+      .product-actions { grid-template-columns: 1fr 38px; }
+      .details-button { font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">Free delivery and easy returns across India</div>
+
+  <div class="nav-wrap">
+    <nav aria-label="Primary navigation">
+      <a class="brand" href="home_page.html" aria-label="Yagnik Mobile Store home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><rect x="6" y="2" width="12" height="20" rx="3" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="18.3" r="1" fill="currentColor"/><path d="M10 5h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </span>
+        Yagnik Mobile
+      </a>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#new">New arrivals</a>
+        <a href="#phones">Phones</a>
+        <a href="#benefits">Support</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="icon-button search-button" type="button" aria-label="Search">
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8"/><path d="M16 16l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+        <button class="icon-button" type="button" aria-label="Shopping bag" onclick="location.href='payment.html'">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M5 8h14l-1 13H6L5 8z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 10V7a3 3 0 016 0v3" stroke="currentColor" stroke-width="1.8"/></svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button class="icon-button menu-button" id="menuButton" type="button" aria-label="Open menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <main>
+    <section class="hero" id="new">
+      <div class="hero-copy">
+        <p class="eyebrow">New generation</p>
+        <h1>Meet the future.</h1>
+        <p>Powerful performance, remarkable cameras and all-day battery life. Find the phone that fits your world.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#phones">Shop phones</a>
+          <a class="button button-secondary" href="i phone 18 pro max.html">Explore iPhone 18</a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <img src="image/i phone 18 pro max.png" alt="">
+      </div>
+    </section>
+
+    <section class="section" id="phones">
+      <div class="section-heading">
+        <div>
+          <h2>Popular phones</h2>
+          <p>Our customers' most-loved choices.</p>
+        </div>
+        <a class="view-all" href="#phones">View all &rsaquo;</a>
+      </div>
+
+      <div class="product-grid">
+        <article class="product-card">
+          <div class="product-image">
+            <span class="badge">Bestseller</span>
+            <img src="image/i phone 18 pro max.png" alt="iPhone 18 Pro Max">
+          </div>
+          <div class="product-info">
+            <div class="product-category">Apple</div>
+            <h3 class="product-name">iPhone 18 Pro Max</h3>
+            <p class="product-price">From ₹1,29,900</p>
+            <div class="product-actions">
+              <a class="details-button" href="i phone 18 pro max.html">View details</a>
+              <button class="add-button" type="button" data-product="iPhone 18 Pro Max" aria-label="Add iPhone 18 Pro Max to bag">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M5 8h14l-1 13H6L5 8z" stroke="currentColor" stroke-width="1.8"/><path d="M9 10V7a3 3 0 016 0v3" stroke="currentColor" stroke-width="1.8"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-image">
+            <span class="badge">New</span>
+            <img src="image/i phone  17 pro.png" alt="iPhone 17 Pro">
+          </div>
+          <div class="product-info">
+            <div class="product-category">Apple</div>
+            <h3 class="product-name">iPhone 17 Pro</h3>
+            <p class="product-price">From ₹1,19,000</p>
+            <div class="product-actions">
+              <a class="details-button" href="iphone17pro.html">View details</a>
+              <button class="add-button" type="button" data-product="iPhone 17 Pro" aria-label="Add iPhone 17 Pro to bag">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M5 8h14l-1 13H6L5 8z" stroke="currentColor" stroke-width="1.8"/><path d="M9 10V7a3 3 0 016 0v3" stroke="currentColor" stroke-width="1.8"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-image">
+            <img src="image/google pixel 8.png" alt="Google Pixel 8">
+          </div>
+          <div class="product-info">
+            <div class="product-category">Google</div>
+            <h3 class="product-name">Google Pixel 8</h3>
+            <p class="product-price">From ₹75,999</p>
+            <div class="product-actions">
+              <a class="details-button" href="googlepixel8.html">View details</a>
+              <button class="add-button" type="button" data-product="Google Pixel 8" aria-label="Add Google Pixel 8 to bag">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M5 8h14l-1 13H6L5 8z" stroke="currentColor" stroke-width="1.8"/><path d="M9 10V7a3 3 0 016 0v3" stroke="currentColor" stroke-width="1.8"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-image">
+            <img src="image/semsung galaxy s25.png" alt="Samsung Galaxy S25">
+          </div>
+          <div class="product-info">
+            <div class="product-category">Samsung</div>
+            <h3 class="product-name">Galaxy S25</h3>
+            <p class="product-price">From ₹80,999</p>
+            <div class="product-actions">
+              <a class="details-button" href="semsungpurchase.html">View details</a>
+              <button class="add-button" type="button" data-product="Samsung Galaxy S25" aria-label="Add Samsung Galaxy S25 to bag">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M5 8h14l-1 13H6L5 8z" stroke="currentColor" stroke-width="1.8"/><path d="M9 10V7a3 3 0 016 0v3" stroke="currentColor" stroke-width="1.8"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-image">
+            <img src="image/one plus 12.png" alt="OnePlus 12">
+          </div>
+          <div class="product-info">
+            <div class="product-category">OnePlus</div>
+            <h3 class="product-name">OnePlus 12</h3>
+            <p class="product-price">From ₹64,999</p>
+            <div class="product-actions">
+              <a class="details-button" href="one plus 12.html">View details</a>
+              <button class="add-button" type="button" data-product="OnePlus 12" aria-label="Add OnePlus 12 to bag">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M5 8h14l-1 13H6L5 8z" stroke="currentColor" stroke-width="1.8"/><path d="M9 10V7a3 3 0 016 0v3" stroke="currentColor" stroke-width="1.8"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-image">
+            <img src="image/motorola edge 50.png" alt="Motorola Edge 50">
+          </div>
+          <div class="product-info">
+            <div class="product-category">Motorola</div>
+            <h3 class="product-name">Motorola Edge 50</h3>
+            <p class="product-price">From ₹27,999</p>
+            <div class="product-actions">
+              <a class="details-button" href="motorola edge 50.html">View details</a>
+              <button class="add-button" type="button" data-product="Motorola Edge 50" aria-label="Add Motorola Edge 50 to bag">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M5 8h14l-1 13H6L5 8z" stroke="currentColor" stroke-width="1.8"/><path d="M9 10V7a3 3 0 016 0v3" stroke="currentColor" stroke-width="1.8"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-image">
+            <img src="image/xiomi 14.png" alt="Xiaomi 14">
+          </div>
+          <div class="product-info">
+            <div class="product-category">Xiaomi</div>
+            <h3 class="product-name">Xiaomi 14</h3>
+            <p class="product-price">From ₹69,999</p>
+            <div class="product-actions">
+              <a class="details-button" href="xiaomi14.html">View details</a>
+              <button class="add-button" type="button" data-product="Xiaomi 14" aria-label="Add Xiaomi 14 to bag">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M5 8h14l-1 13H6L5 8z" stroke="currentColor" stroke-width="1.8"/><path d="M9 10V7a3 3 0 016 0v3" stroke="currentColor" stroke-width="1.8"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-image">
+            <span class="badge">Value</span>
+            <img src="image/infinit 50x.png" alt="Infinix 50X">
+          </div>
+          <div class="product-info">
+            <div class="product-category">Infinix</div>
+            <h3 class="product-name">Infinix 50X</h3>
+            <p class="product-price">From ₹19,999</p>
+            <div class="product-actions">
+              <a class="details-button" href="infinix 50x.html">View details</a>
+              <button class="add-button" type="button" data-product="Infinix 50X" aria-label="Add Infinix 50X to bag">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M5 8h14l-1 13H6L5 8z" stroke="currentColor" stroke-width="1.8"/><path d="M9 10V7a3 3 0 016 0v3" stroke="currentColor" stroke-width="1.8"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="benefits" id="benefits" aria-label="Store benefits">
+      <div class="benefit">
+        <span class="benefit-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M3 6h11v11H3V6zM14 10h4l3 3v4h-7v-7z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7" cy="18" r="2" fill="white" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="18" r="2" fill="white" stroke="currentColor" stroke-width="1.8"/></svg>
+        </span>
+        <div><h3>Free delivery</h3><p>Fast, free shipping on every order.</p></div>
+      </div>
+      <div class="benefit">
+        <span class="benefit-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 21a9 9 0 100-18 9 9 0 000 18z" stroke="currentColor" stroke-width="1.8"/><path d="M8 12l2.5 2.5L16 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <div><h3>Easy returns</h3><p>Simple returns within 7 days.</p></div>
+      </div>
+      <div class="benefit">
+        <span class="benefit-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 13v-2a8 8 0 0116 0v2M4 13v5h3v-5H4zm13 0v5h3v-5h-3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        </span>
+        <div><h3>Expert support</h3><p>Get help choosing your perfect phone.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <a class="brand" href="home_page.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><rect x="6" y="2" width="12" height="20" rx="3" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="18.3" r="1" fill="currentColor"/></svg>
+        </span>
+        Yagnik Mobile
+      </a>
+      <div class="footer-links">
+        <a href="login.html">Account</a>
+        <a href="adddress page.html">Delivery</a>
+        <a href="payment.html">Cart</a>
+      </div>
+      <span>&copy; 2026 Yagnik Mobile</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const menuButton = document.getElementById('menuButton');
+    const navLinks = document.getElementById('navLinks');
+    const cartCount = document.getElementById('cartCount');
+    const toast = document.getElementById('toast');
+    let count = Number(localStorage.getItem('yagnik-cart-count') || 0);
+
+    cartCount.textContent = count;
+
+    menuButton.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      menuButton.setAttribute('aria-expanded', String(open));
+    });
+
+    document.querySelectorAll('.add-button').forEach((button) => {
+      button.addEventListener('click', () => {
+        count += 1;
+        cartCount.textContent = count;
+        localStorage.setItem('yagnik-cart-count', String(count));
+        toast.textContent = button.dataset.product + ' added to bag';
+        toast.classList.add('show');
+        window.clearTimeout(window.yagnikToastTimer);
+        window.yagnikToastTimer = window.setTimeout(() => toast.classList.remove('show'), 2200);
+      });
+    });
+  </script>
+</body>
+</html>

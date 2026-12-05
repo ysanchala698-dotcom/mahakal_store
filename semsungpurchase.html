@@ -3,134 +3,355 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>purchase page</title>
+  <title>Samsung Galaxy S25 Ultra - Phone Store</title>
   <style>
+    :root {
+      --ink: #111827;
+      --muted: #667085;
+      --line: #e4e7ec;
+      --blue: #2457d6;
+      --blue-dark: #183da3;
+      --cream: #f7f7f5;
+    }
+
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f5f5f7;
-      color: #1d1d1f;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--cream);
     }
+
     header {
-      background: #000;
-      color: white;
-      padding: 18px 8%;
-      font-size: 22px;
-      font-weight: bold;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      background: #fff;
+      border-bottom: 1px solid var(--line);
     }
+
+    .nav {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .back {
+      color: #344054;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
     main {
-      max-width: 1000px;
-      margin: 40px auto;
-      padding: 20px;
+      width: min(1180px, calc(100% - 40px));
+      margin: 48px auto;
     }
+
     .product {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 45px;
-      background: white;
-      padding: 35px;
-      border-radius: 20px;
+      grid-template-columns: minmax(0, 1.08fr) minmax(360px, 0.92fr);
+      gap: 56px;
+      align-items: start;
     }
-    .product img {
-      width: 100%;
-      max-height: 500px;
+
+    .gallery {
+      min-height: 620px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      border-radius: 24px;
+      background: linear-gradient(145deg, #eceef1, #fdfdfd);
+      border: 1px solid #eaecf0;
+    }
+
+    .gallery img {
+      width: 92%;
+      max-height: 580px;
       object-fit: contain;
+      filter: drop-shadow(0 24px 28px rgba(16, 24, 40, 0.12));
     }
-    h1 { font-size: 38px; margin-top: 0; }
-    .price { font-size: 28px; font-weight: bold; margin: 25px 0; }
-    label {
-      display: block;
-      margin: 18px 0 8px;
-      font-weight: bold;
+
+    .details { padding-top: 12px; }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
     }
+
+    h1 {
+      max-width: 560px;
+      margin: 0;
+      font-size: clamp(38px, 5vw, 58px);
+      line-height: 1.02;
+      letter-spacing: -2.5px;
+    }
+
+    .description {
+      max-width: 520px;
+      margin: 18px 0 22px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    .price {
+      margin: 0 0 28px;
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    .price small {
+      margin-left: 8px;
+      color: #98a2b3;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0;
+    }
+
+    .option { margin-top: 22px; }
+
+    .option-label {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .option-label span:last-child {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
     select, input {
       width: 100%;
-      padding: 13px;
-      border: 1px solid #bbb;
-      border-radius: 8px;
-      font-size: 16px;
+      height: 52px;
+      border: 1px solid #d0d5dd;
+      border-radius: 12px;
+      background: #fff;
+      color: var(--ink);
+      padding: 0 14px;
+      font: inherit;
+      font-size: 15px;
     }
-    button {
-      width: 100%;
-      padding: 15px;
-      margin-top: 25px;
+
+    select:focus, input:focus {
+      outline: 3px solid rgba(36, 87, 214, 0.12);
+      border-color: var(--blue);
+    }
+
+    .purchase-row {
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .buy-button {
       border: 0;
-      border-radius: 25px;
-      background: #0071e3;
-      color: white;
-      font-size: 17px;
+      border-radius: 12px;
+      background: var(--blue);
+      color: #fff;
+      font: inherit;
+      font-size: 16px;
+      font-weight: 800;
       cursor: pointer;
+      transition: 180ms ease;
     }
-    button:hover { background: #005bb5; }
+
+    .buy-button:hover {
+      background: var(--blue-dark);
+      transform: translateY(-1px);
+    }
+
+    .benefits {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+
+    .benefit {
+      color: #475467;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .benefit strong {
+      display: block;
+      color: var(--ink);
+      font-size: 13px;
+    }
+
     #message {
       display: none;
-      margin-top: 20px;
-      padding: 15px;
-      border-radius: 8px;
-      background: #d9f7df;
-      color: #176b2c;
+      margin-top: 14px;
+      color: #067647;
+      font-size: 14px;
+      font-weight: 700;
     }
-    @media (max-width: 700px) {
-      .product { grid-template-columns: 1fr; padding: 20px; }
-      h1 { font-size: 30px; }
+
+    @media (max-width: 850px) {
+      main { margin: 24px auto 40px; }
+      .product { grid-template-columns: 1fr; gap: 28px; }
+      .gallery { min-height: 420px; }
+      .gallery img { max-height: 390px; }
+      .details { padding-top: 0; }
+    }
+
+    @media (max-width: 520px) {
+      header { height: 62px; }
+      .nav, main { width: min(100% - 28px, 1180px); }
+      .gallery { min-height: 330px; border-radius: 18px; }
+      .gallery img { max-height: 310px; }
+      h1 { font-size: 38px; letter-spacing: -1.5px; }
+      .purchase-row { grid-template-columns: 92px 1fr; }
+      .benefits { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <header>Phone Store</header>
+  <header>
+    <nav class="nav" aria-label="Primary navigation">
+      <a class="brand" href="new_project.html">Phone Store</a>
+      <a class="back" href="new_project.html">&larr; Back to store</a>
+    </nav>
+  </header>
 
   <main>
     <section class="product">
-      <div>
-        <img
-          src="image/semsung galaxy s25.png"
-          alt="iPhone 15 Pro">
+      <div class="gallery">
+        <img src="image/semsung galaxy s25.png" alt="Samsung Galaxy S25 Ultra">
       </div>
 
-      <div>
-        <h1>semsung galaxy s25 ultra</h1>
-        <p>Powerful performance with a titanium design and advanced camera system.</p>
-        <div class="price">$699</div>
+      <div class="details">
+        <p class="eyebrow">Samsung Galaxy Series</p>
+        <h1>Galaxy S25 Ultra</h1>
+        <p class="description">
+          A premium Galaxy experience with a built-in S Pen, a brilliant display,
+          powerful performance and an advanced professional-grade camera system.
+        </p>
+
+        <div class="price">
+          <span id="price">₹80,999</span>
+          <small>or from ₹1200/month</small>
+        </div>
 
         <form id="purchaseForm">
-          <label for="storage">Storage</label>
-          <select id="storage">
-            <option value="999">128GB - $699</option>
-            <option value="1099">256GB - $1,599</option>
-            <option value="1299">512GB - $1,999</option>
-            <option value="1499">1TB - $2,499</option>
-          </select>
+          <div class="option">
+            <div class="option-label">
+              <span>Storage</span>
+              <span id="storageLabel">256GB</span>
+            </div>
+            <select id="storage" name="storage" aria-label="Storage capacity">
+              <option value="1299" data-label="256GB">256GB -₹80,999</option>
+              <option value="1419" data-label="512GB">512GB - ₹1,04,999</option>
+              <option value="1659" data-label="1TB">1TB - ₹1,24,999</option>
+            </select>
+          </div>
 
-          <label for="color">Color</label>
-          <select id="color">
-            <option>pink Titanium</option>
-            <option>Blue Titanium</option>
-            <option>White Titanium</option>
-            <option>Black Titanium</option>
-          </select>
+          <div class="option">
+            <div class="option-label">
+              <span>Color</span>
+              <span id="colorLabel">Titanium Silverblue</span>
+            </div>
+            <select id="color" name="color" aria-label="Color">
+              <option>Titanium Silverblue</option>
+              <option>Titanium Black</option>
+              <option>Titanium Gray</option>
+              <option>Titanium White Silver</option>
+              <option>Titanium Jade Green</option>
+            </select>
+          </div>
 
-          <label for="quantity">Quantity</label>
-          <input id="quantity" type="number" min="1" max="10" values="1">
-          <div id="message"></div>
-          <a href="adddress page.html"> purchase product</a>
+          <div class="purchase-row">
+            <div>
+              <div class="option-label"><span>Quantity</span></div>
+              <input id="quantity" name="quantity" type="number" min="1" max="10" value="1" aria-label="Quantity">
+            </div>
+            <button><a href="adddress page.html" class="btn btn-primary">buy now</a></button>
+          </div>
+
+          <div id="message" role="status"></div>
         </form>
+
+        <div class="benefits">
+          <div class="benefit"><strong>Free delivery</strong>Estimated 2-5 business days</div>
+          <div class="benefit"><strong>Secure checkout</strong>Protected payment options</div>
+          <div class="benefit"><strong>Easy returns</strong>30-day return policy</div>
+        </div>
       </div>
     </section>
   </main>
 
+  <script src="store-api.js"></script>
   <script>
     const form = document.getElementById("purchaseForm");
     const storage = document.getElementById("storage");
+    const color = document.getElementById("color");
     const quantity = document.getElementById("quantity");
+    const price = document.getElementById("price");
+    const storageLabel = document.getElementById("storageLabel");
+    const colorLabel = document.getElementById("colorLabel");
     const message = document.getElementById("message");
+
+    function formatPrice(value) {
+      return `$${value.toLocaleString("en-US")}`;
+    }
+
+    function updateSelection() {
+      const selected = storage.options[storage.selectedIndex];
+      const unitPrice = Number(storage.value);
+      storageLabel.textContent = selected.dataset.label;
+      colorLabel.textContent = color.value;
+      price.textContent = formatPrice(unitPrice);
+    }
+
+    storage.addEventListener("change", updateSelection);
+    color.addEventListener("change", updateSelection);
 
     form.addEventListener("submit", function (event) {
       event.preventDefault();
+      const unitPrice = Number(storage.value);
+      const count = Math.max(1, Math.min(10, Number(quantity.value) || 1));
+      const amount = unitPrice * count;
 
-      const total = Number(storage.value) * Number(quantity.value);
-      message.textContent = `Order added: semsung galaxy s25 ultra — Total: $${total.toLocaleString()}`;
+      StoreAPI.saveCheckout({
+        product: {
+          name: "Samsung Galaxy S25 Ultra",
+          storage: storage.options[storage.selectedIndex].dataset.label,
+          color: color.value,
+          quantity: count,
+          unitPrice,
+          amount
+        }
+      });
+
+      message.textContent = `Added ${count} Galaxy S25 Ultra - ${formatPrice(amount)} total.`;
       message.style.display = "block";
+
+      window.setTimeout(() => {
+        window.location.href = "adddress page.html";
+      }, 350);
     });
   </script>
 </body>

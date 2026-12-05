@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Payment page</title>
+	<style>
+		:root {
+			--ink: #17212b;
+			--muted: #64717d;
+			--paper: #ffffff;
+			--line: #dce5e9;
+			--aqua: #19b8b0;
+			--aqua-dark: #087b78;
+			--yellow: #f8c94b;
+			--wash: #eef8f6;
+		}
+
+		* { box-sizing: border-box; }
+
+		body {
+			margin: 0;
+			min-height: 100vh;
+			color: var(--ink);
+			font-family: Georgia, "Times New Roman", serif;
+			background: #d7eeeb;
+			background-image: linear-gradient(135deg, #d7eeeb 0%, #f8f4e8 56%, #f5dca2 100%);
+		}
+
+		header {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			max-width: 1120px;
+			margin: 0 auto;
+			padding: 24px 28px;
+		}
+
+		.brand {
+			color: var(--ink);
+			font-size: 1.35rem;
+			font-weight: 700;
+			letter-spacing: .02em;
+			text-decoration: none;
+		}
+
+		.secure {
+			color: var(--aqua-dark);
+			font: 600 .78rem/1.2 Arial, sans-serif;
+			letter-spacing: .08em;
+			text-transform: uppercase;
+		}
+
+		main {
+			display: grid;
+			grid-template-columns: minmax(0, 1.1fr) minmax(320px, .9fr);
+			max-width: 1040px;
+			min-height: 620px;
+			margin: 28px auto 70px;
+			overflow: hidden;
+			background: var(--paper);
+			border: 1px solid rgba(23, 33, 43, .08);
+			box-shadow: 0 24px 60px rgba(37, 79, 79, .16);
+		}
+
+		.order-panel { padding: 64px 62px; }
+		.qr-panel {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			padding: 48px 36px;
+			text-align: center;
+			background: var(--wash);
+			border-left: 1px solid var(--line);
+		}
+
+		.eyebrow {
+			margin: 0 0 14px;
+			color: var(--aqua-dark);
+			font: 700 .76rem/1.2 Arial, sans-serif;
+			letter-spacing: .14em;
+			text-transform: uppercase;
+		}
+
+		h1 { max-width: 440px; margin: 0 0 18px; font-size: clamp(2.45rem, 5vw, 4.4rem); line-height: .98; }
+		.intro { max-width: 420px; margin: 0 0 42px; color: var(--muted); font: 1rem/1.7 Arial, sans-serif; }
+
+		.summary { margin: 0; border-top: 1px solid var(--line); }
+		.summary-row { display: flex; justify-content: space-between; gap: 20px; padding: 18px 0; border-bottom: 1px solid var(--line); font: .95rem Arial, sans-serif; }
+		.summary-row span:first-child { color: var(--muted); }
+		.total { color: var(--ink); font-size: 1.3rem; font-weight: 700; }
+
+		.field { display: block; margin-top: 30px; color: var(--muted); font: 700 .77rem Arial, sans-serif; letter-spacing: .05em; text-transform: uppercase; }
+		.field input { width: 100%; margin-top: 9px; padding: 13px 14px; color: var(--ink); font: 1rem Arial, sans-serif; border: 1px solid var(--line); border-radius: 3px; outline: none; }
+		.field input:focus { border-color: var(--aqua); box-shadow: 0 0 0 3px rgba(25, 184, 176, .14); }
+
+		.qr-panel h2 { margin: 0 0 8px; font-size: 1.8rem; }
+		.qr-panel p { max-width: 280px; margin: 0 0 22px; color: var(--muted); font: .9rem/1.5 Arial, sans-serif; }
+		.qr-frame { display: grid; place-items: center; width: 246px; height: 246px; padding: 14px; background: white; border: 1px solid var(--line); box-shadow: 0 10px 22px rgba(23, 33, 43, .09); }
+		#qrCode { width: 216px; height: 216px; image-rendering: pixelated; }
+		.upi-id { margin: 18px 0 20px; color: var(--aqua-dark); font: 700 .95rem Arial, sans-serif; }
+
+		.actions { display: grid; gap: 10px; width: 100%; max-width: 300px; }
+		button, .back-link { width: 100%; padding: 14px 18px; border-radius: 3px; font: 700 .9rem Arial, sans-serif; cursor: pointer; text-align: center; text-decoration: none; }
+		button { border: 0; background: var(--aqua); color: white; }
+		button:hover { background: var(--aqua-dark); }
+		.back-link { color: var(--aqua-dark); border: 1px solid var(--aqua); background: transparent; }
+		.status { min-height: 22px; margin: 18px 0 0; color: var(--aqua-dark); font: .88rem Arial, sans-serif; }
+
+		@media (max-width: 760px) {
+			header { padding: 20px; }
+			main { display: block; margin: 8px 16px 40px; }
+			.order-panel { padding: 38px 26px; }
+			.qr-panel { padding: 42px 24px; border-top: 1px solid var(--line); border-left: 0; }
+		}
+	</style>
+</head>
+<body>
+	<header>
+		<a class="brand" href="new_project.html">Phone Store</a>
+		<span class="secure">UPI checkout</span>
+	</header>
+
+	<main>
+		<section class="order-panel" aria-labelledby="payment-title">
+			<p class="eyebrow">Almost yours</p>
+			<h1 id="payment-title">Complete your payment.</h1>
+			<p class="intro">Scan the QR code with any UPI app to securely pay for your order.</p>
+
+			<div class="summary" aria-label="Order summary">
+				<div class="summary-row"><span>Product</span><select name="product" id="order">
+					<option>Samsung Galaxy S25 Ultra</option><option>iPhone 15 Pro</option><option>Google Pixel 8</option>
+					<option>OnePlus 12</option><option>Motorola Edge 50</option>
+				</select></div>
+				<div class="summary-row"><span>Order ID</span><strong id="orderId">Pending</strong></div>
+				<div class="summary-row"><span>Total</span><strong id="totalAmount">₹69,999</strong></div>
+			</div>
+
+			<label class="field" for="amount">Amount (INR)
+				<input id="amount" type="number" min="1" step="1" value="69999" inputmode="decimal">
+			</label>
+		</section>
+
+		<section class="qr-panel" aria-labelledby="scan-title">
+			<h2 id="scan-title">Scan to pay</h2>
+			<p>Open Google Pay, PhonePe, Paytm, or your preferred UPI app.</p>
+			<div class="qr-frame">
+				<img id="qrCode" alt="QR code for the payment amount" src="https://api.qrserver.com/v1/create-qr-code/?size=216x216&data=upi%3A%2F%2Fpay%3Fpa%3Dphonestore%40ybl%26pn%3DPhone%2520Store%26am%3D69999%26cu%3DINR">
+			</div>
+			<div class="upi-id">phonestore@ybl</div>
+			<div class="actions">
+				<button type="button" id="paidButton">I have paid</button>
+				<a class="back-link" href="adddress page.html">Back to delivery details</a>
+			</div>
+			<p class="status" id="status" role="status" aria-live="polite"></p>
+		</section>
+	</main>
+
+	<script>
+		const amountInput = document.getElementById("amount");
+		const totalAmount = document.getElementById("totalAmount");
+		const qrCode = document.getElementById("qrCode");
+		const status = document.getElementById("status");
+		const paidButton = document.getElementById("paidButton");
+		const productInput = document.getElementById("order");
+		const upiId = "phonestore@ybl";
+
+		function updatePayment() {
+			const amount = Math.max(1, Number(amountInput.value) || 1);
+			amountInput.value = amount;
+			totalAmount.textContent = `₹${amount.toLocaleString("en-IN")}`;
+			const paymentData = `upi://pay?pa=${upiId}&pn=Phone Store&am=${amount}&cu=INR`;
+			qrCode.src = `https://api.qrserver.com/v1/create-qr-code/?size=216x216&data=${encodeURIComponent(paymentData)}`;
+		}
+
+		amountInput.addEventListener("input", updatePayment);
+		paidButton.addEventListener("click", async () => {
+			const checkout = StoreAPI.getCheckout();
+			if (!checkout.address) {
+				status.textContent = "Please enter your delivery address first.";
+				return;
+			}
+			try {
+				const result = await StoreAPI.request('/api/orders', {
+					product: { name: productInput.value },
+					address: checkout.address,
+					payment: { method: "UPI", amount: Number(amountInput.value) }
+				});
+				StoreAPI.saveCheckout({ ...checkout, order: result.order });
+				window.location.href = "thank_you _and_order page.html";
+			} catch (error) {
+				status.textContent = error.message;
+			}
+		});
+	</script>
+	<script src="store-api.js"></script>
+</body>
+</html>

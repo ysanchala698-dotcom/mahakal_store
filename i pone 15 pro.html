@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>iPhone 15 Pro Max | Phone Store</title>
+  <style>
+    :root {
+      --ink: #1d1d1f;
+      --muted: #6e6e73;
+      --line: #d2d2d7;
+      --blue: #0071e3;
+      --blue-dark: #005bb5;
+      --green: #1b7e3c;
+      --wash: #f5f5f7;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--wash);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 64px;
+      padding: 0 6%;
+      background: rgba(29, 29, 31, .96);
+    }
+
+    .brand,
+    .back-link {
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .brand { font-size: 20px; font-weight: 700; }
+    .back-link { color: #d6d6dc; font-size: 14px; }
+    .back-link:hover { color: #fff; }
+
+    main {
+      max-width: 1180px;
+      margin: 38px auto 70px;
+      padding: 0 24px;
+    }
+
+    .product {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 56px;
+      align-items: center;
+      padding: 44px;
+      background: #fff;
+      border: 1px solid #e7e7eb;
+      border-radius: 24px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, .06);
+    }
+
+    .product-visual {
+      display: grid;
+      place-items: center;
+      min-height: 520px;
+      overflow: hidden;
+      background: linear-gradient(145deg, #e9e9ed, #f8f8fa);
+      border-radius: 18px;
+    }
+
+    .product-visual img {
+      width: 92%;
+      max-height: 500px;
+      object-fit: contain;
+      filter: drop-shadow(0 24px 18px rgba(0, 0, 0, .12));
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: #bf4800;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(42px, 5vw, 64px);
+      line-height: 1;
+      letter-spacing: -.04em;
+    }
+
+    .description {
+      margin: 18px 0 0;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin: 22px 0 4px;
+    }
+
+    .price {
+      font-size: 32px;
+      font-weight: 750;
+    }
+
+    .tax-note {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .option-group { margin-top: 20px; }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    select,
+    input {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 14px;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font: inherit;
+    }
+
+    select:focus,
+    input:focus {
+      outline: 3px solid rgba(0, 113, 227, .16);
+      border-color: var(--blue);
+    }
+
+    .color-options {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .color-options input {
+      position: absolute;
+      width: 1px;
+      min-height: 1px;
+      opacity: 0;
+    }
+
+    .color-options label {
+      display: grid;
+      place-items: center;
+      min-height: 44px;
+      margin: 0;
+      padding: 8px 5px;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 500;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .color-options label:has(input:checked) {
+      color: var(--blue);
+      border-color: var(--blue);
+      background: #f2f7fd;
+      font-weight: 700;
+    }
+
+    .purchase-row {
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      gap: 12px;
+      align-items: end;
+      margin-top: 22px;
+    }
+
+    .buy-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      color: #fff;
+      background: var(--blue);
+      border-radius: 24px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .buy-button:hover { background: var(--blue-dark); }
+
+    .summary {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      margin-top: 20px;
+      padding-top: 16px;
+      color: var(--muted);
+      border-top: 1px solid #ededf0;
+      font-size: 14px;
+    }
+
+    .summary strong { color: var(--ink); }
+    .delivery { margin: 18px 0 0; color: var(--green); font-size: 13px; }
+
+    @media (max-width: 820px) {
+      header { padding: 0 20px; }
+      main { margin-top: 18px; padding: 0 14px; }
+      .product {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding: 18px;
+      }
+      .product-visual { min-height: 330px; }
+      .product-visual img { max-height: 320px; }
+      h1 { font-size: 40px; }
+      .color-options { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="new_project.html">Phone Store</a>
+    <a class="back-link" href="new_project.html">Continue shopping</a>
+  </header>
+
+  <main>
+    <section class="product" aria-labelledby="product-title">
+      <div class="product-visual">
+        <img src="image/i phone 15 face.png" alt="iPhone 15 Pro Max">
+      </div>
+
+      <div>
+        <p class="eyebrow">Pro. Beyond.</p>
+        <h1 id="product-title">iPhone 15 Pro Max</h1>
+        <p class="description">
+          Aerospace-grade titanium, the powerful A17 Pro chip, and a pro camera system
+          designed for exceptional photos and videos.
+        </p>
+
+        <div class="price-row">
+          <span class="price" id="price">₹1,34,900</span>
+          <span class="tax-note">incl. all taxes</span>
+        </div>
+
+        <form id="purchaseForm">
+          <div class="option-group">
+            <label for="storage">Storage</label>
+            <select id="storage" name="storage">
+              <option value="134900">256GB</option>
+              <option value="154900">512GB</option>
+              <option value="174900">1TB</option>
+            </select>
+          </div>
+
+          <div class="option-group">
+            <label>Color</label>
+            <div class="color-options">
+              <label><input type="radio" name="color" value="Natural Titanium" checked><span>Natural</span></label>
+              <label><input type="radio" name="color" value="Blue Titanium"><span>Blue</span></label>
+              <label><input type="radio" name="color" value="White Titanium"><span>White</span></label>
+              <label><input type="radio" name="color" value="Black Titanium"><span>Black</span></label>
+            </div>
+          </div>
+
+          <div class="purchase-row">
+            <div>
+              <label for="quantity">Qty</label>
+              <input id="quantity" name="quantity" type="number" min="1" max="5" value="1">
+            </div>
+            <button><a class="buy-button" id="buyButton" href="adddress page.html">Buy now</a></button>
+          </div>
+        </form>
+
+        <div class="summary">
+          <span>Order total</span>
+          <strong id="total">₹1,34,900</strong>
+        </div>
+        <p class="delivery">Free delivery · 1-year store warranty</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const storage = document.getElementById("storage");
+    const quantity = document.getElementById("quantity");
+    const price = document.getElementById("price");
+    const total = document.getElementById("total");
+    const buyButton = document.getElementById("buyButton");
+
+    function formatPrice(value) {
+      return `₹${value.toLocaleString("en-IN")}`;
+    }
+
+    function updateOrder() {
+      const unitPrice = Number(storage.value);
+      const count = Math.min(5, Math.max(1, Number(quantity.value) || 1));
+      quantity.value = count;
+      const orderTotal = unitPrice * count;
+      price.textContent = formatPrice(unitPrice);
+      total.textContent = formatPrice(orderTotal);
+
+      const selectedStorage = storage.options[storage.selectedIndex].text;
+      const selectedColor = document.querySelector('input[name="color"]:checked')?.value || "Natural Titanium";
+      buyButton.href = `adddress page.html?product=${encodeURIComponent("iPhone 15 Pro Max")}&storage=${encodeURIComponent(selectedStorage)}&color=${encodeURIComponent(selectedColor)}&quantity=${count}&total=${orderTotal}`;
+    }
+
+    storage.addEventListener("change", updateOrder);
+    quantity.addEventListener("input", updateOrder);
+    document.querySelectorAll('input[name="color"]').forEach((option) => {
+      option.addEventListener("change", updateOrder);
+    });
+    updateOrder();
+  </script>
+  <script src="store-api.js"></script>
+</body>
+</html>
