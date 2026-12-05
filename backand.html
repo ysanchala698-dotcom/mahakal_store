@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title> Admin Dashboard</title>
+	<style>
+		:root {
+			--navy: #101827;
+			--navy-light: #1b2940;
+			--cyan: #10c7e8;
+			--ink: #172033;
+			--muted: #728096;
+			--line: #e7ebf1;
+			--surface: #ffffff;
+			--background: #f4f7fb;
+			--green: #1db47c;
+			--orange: #f5a623;
+			--red: #ec6470;
+		}
+
+		* { box-sizing: border-box; }
+
+		body {
+			margin: 0;
+			background: var(--background);
+			color: var(--ink);
+			font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+		}
+
+		button, input { font: inherit; }
+
+		.app { display: flex; min-height: 100vh; }
+
+		.sidebar {
+			width: 248px;
+			flex: 0 0 248px;
+			background: var(--navy);
+			color: #dce6f3;
+			padding: 28px 16px;
+		}
+
+		.brand {
+			display: flex;
+			align-items: center;
+			gap: 10px;
+			margin: 0 12px 48px;
+			color: #fff;
+			font-size: 1.35rem;
+			font-weight: 800;
+			letter-spacing: .02em;
+		}
+
+		.brand-mark {
+			display: grid;
+			place-items: center;
+			width: 34px;
+			height: 34px;
+			border-radius: 10px;
+			background: var(--cyan);
+			color: var(--navy);
+			font-weight: 900;
+		}
+
+		.nav-label {
+			margin: 0 12px 12px;
+			color: #71829d;
+			font-size: .7rem;
+			font-weight: 700;
+			letter-spacing: .14em;
+			text-transform: uppercase;
+		}
+
+		.nav-link {
+			display: flex;
+			align-items: center;
+			gap: 13px;
+			width: 100%;
+			margin-bottom: 6px;
+			padding: 12px;
+			border: 0;
+			border-radius: 8px;
+			background: transparent;
+			color: #aebdd1;
+			text-align: left;
+			cursor: pointer;
+		}
+
+		.nav-link:hover, .nav-link.active { background: var(--navy-light); color: #fff; }
+		.nav-link.active { box-shadow: inset 3px 0 var(--cyan); }
+		.nav-icon { width: 20px; text-align: center; font-size: 1.05rem; }
+
+		.sidebar-footer {
+			display: flex;
+			align-items: center;
+			gap: 10px;
+			margin: 42px 10px 0;
+			padding-top: 20px;
+			border-top: 1px solid #2b3850;
+			font-size: .85rem;
+		}
+
+		.avatar {
+			display: grid;
+			place-items: center;
+			width: 34px;
+			height: 34px;
+			border-radius: 50%;
+			background: #f3bd72;
+			color: var(--navy);
+			font-weight: 800;
+		}
+
+		.sidebar-footer small { display: block; margin-top: 3px; color: #7789a3; }
+
+		main { width: 100%; min-width: 0; padding: 28px 38px 44px; }
+
+		.topbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 34px; }
+		.topbar h1 { margin: 0 0 5px; font-size: clamp(1.6rem, 3vw, 2.15rem); }
+		.topbar p { margin: 0; color: var(--muted); }
+
+		.top-actions { display: flex; align-items: center; gap: 12px; }
+		.search { width: min(230px, 30vw); padding: 11px 14px; border: 1px solid var(--line); border-radius: 8px; background: #fff; outline: none; }
+		.search:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px #10c7e82b; }
+		.icon-button { position: relative; border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 10px 12px; cursor: pointer; }
+		.notification { position: absolute; top: 6px; right: 6px; width: 6px; height: 6px; border-radius: 50%; background: var(--red); }
+
+		.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 26px; }
+		.stat, .panel { border: 1px solid var(--line); border-radius: 10px; background: var(--surface); box-shadow: 0 5px 18px #25385808; }
+		.stat { padding: 21px; }
+		.stat-heading { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: .86rem; }
+		.stat-icon { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 8px; background: #e6faff; color: #0797b2; }
+		.stat strong { display: block; margin: 14px 0 7px; font-size: 1.65rem; }
+		.trend { color: var(--green); font-size: .78rem; font-weight: 700; }
+		.trend.neutral { color: var(--muted); }
+
+		.content-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(260px, .8fr); gap: 22px; }
+		.panel { padding: 22px; }
+		.panel-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 22px; }
+		.panel-header h2 { margin: 0; font-size: 1.05rem; }
+		.panel-header a { color: #0797b2; font-size: .8rem; font-weight: 700; text-decoration: none; }
+
+		.chart { display: flex; align-items: end; gap: 12px; height: 205px; padding: 18px 4px 0; border-bottom: 1px solid var(--line); background: repeating-linear-gradient(to bottom, transparent 0, transparent 48px, #eef1f5 49px); }
+		.bar-wrap { display: flex; flex: 1; height: 100%; align-items: end; gap: 5px; }
+		.bar { flex: 1; min-height: 10px; border-radius: 5px 5px 0 0; background: #b7edf5; }
+		.bar.current { background: var(--cyan); }
+		.chart-labels { display: flex; justify-content: space-around; padding-top: 9px; color: var(--muted); font-size: .7rem; }
+
+		.product { display: flex; align-items: center; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+		.product:last-child { border-bottom: 0; padding-bottom: 0; }
+		.product-image { display: grid; place-items: center; width: 43px; height: 43px; border-radius: 8px; background: #eef7f9; font-size: 1.35rem; }
+		.product-info { min-width: 0; flex: 1; }
+		.product-info strong { display: block; font-size: .86rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+		.product-info small { display: block; margin-top: 4px; color: var(--muted); }
+		.stock { color: var(--green); font-size: .78rem; font-weight: 700; }
+		.stock.low { color: var(--orange); }
+
+		.orders { grid-column: 1 / -1; overflow: hidden; }
+		table { width: 100%; border-collapse: collapse; font-size: .85rem; }
+		th { padding: 0 12px 12px; color: var(--muted); font-size: .7rem; letter-spacing: .04em; text-align: left; text-transform: uppercase; }
+		td { padding: 15px 12px; border-top: 1px solid var(--line); }
+		.customer { display: flex; align-items: center; gap: 9px; font-weight: 700; }
+		.mini-avatar { display: grid; place-items: center; width: 27px; height: 27px; border-radius: 50%; background: #dceef1; color: #167487; font-size: .7rem; }
+		.status { display: inline-block; padding: 5px 9px; border-radius: 20px; background: #e3f8ef; color: #14845c; font-size: .72rem; font-weight: 700; }
+		.status.pending { background: #fff3d9; color: #ae720b; }
+
+		@media (max-width: 900px) {
+			.sidebar { width: 76px; flex-basis: 76px; padding: 22px 10px; }
+			.brand { justify-content: center; margin: 0 0 42px; }
+			.brand span, .nav-label, .nav-link span:not(.nav-icon), .sidebar-footer > div { display: none; }
+			.nav-link { justify-content: center; }
+			.sidebar-footer { justify-content: center; margin: 35px 0 0; }
+			main { padding: 26px 22px; }
+			.stats { grid-template-columns: repeat(2, 1fr); }
+		}
+
+		@media (max-width: 650px) {
+			.topbar { align-items: flex-start; flex-direction: column; margin-bottom: 24px; }
+			.top-actions, .search { width: 100%; }
+			.search { flex: 1; }
+			.content-grid { grid-template-columns: 1fr; }
+			.orders { grid-column: auto; overflow-x: auto; }
+			table { min-width: 560px; }
+		}
+	</style>
+</head>
+<body>
+	<div class="app">
+		<aside class="sidebar">
+			<div class="brand"><span class="brand-mark">Y</span><span>yagnikstore</span></div>
+			<p class="nav-label">Workspace</p>
+			<button class="nav-link active" type="button"><span class="nav-icon">▦</span><span>Overview</span></button>
+			<button class="nav-link" type="button"><span class="nav-icon">▣</span><span>Orders</span></button>
+			<button class="nav-link" type="button"><span class="nav-icon">▤</span><span>Products</span></button>
+			<button class="nav-link" type="button"><span class="nav-icon">♙</span><span>Customers</span></button>
+			<p class="nav-label" style="margin-top: 34px;">Manage</p>
+			<button class="nav-link" type="button"><span class="nav-icon">◈</span><span>Analytics</span></button>
+			<button class="nav-link" type="button"><span class="nav-icon">⚙</span><span>Settings</span></button>
+			<div class="sidebar-footer"><span class="avatar">YS</span><div><strong>Yagnik Sanchala</strong><small>Administrator</small></div></div>
+		</aside>
+
+		<main>
+			<header class="topbar">
+				<div><h1>Good morning, Yagnik</h1><p>Here is what is happening with your store today.</p></div>
+				<div class="top-actions"><input class="search" type="search" placeholder="Search store..." aria-label="Search store"><button class="icon-button" type="button" aria-label="Notifications">♧<span class="notification"></span></button></div>
+			</header>
+
+			<section class="stats" aria-label="Store summary">
+				<article class="stat"><div class="stat-heading"><span>Total revenue</span><span class="stat-icon">↗</span></div><strong>$24,680</strong><span class="trend">↑ 12.8% this month</span></article>
+				<article class="stat"><div class="stat-heading"><span>Total orders</span><span class="stat-icon">▣</span></div><strong>1,248</strong><span class="trend">↑ 8.2% this month</span></article>
+				<article class="stat"><div class="stat-heading"><span>Customers</span><span class="stat-icon">♙</span></div><strong>8,462</strong><span class="trend">↑ 5.4% this month</span></article>
+				<article class="stat"><div class="stat-heading"><span>Conversion rate</span><span class="stat-icon">%</span></div><strong>4.68%</strong><span class="trend neutral">Same as last month</span></article>
+			</section>
+
+			<section class="content-grid">
+				<article class="panel"><div class="panel-header"><h2>Revenue overview</h2><a href="#">Last 7 days ▾</a></div><div class="chart" aria-label="Revenue chart"><div class="bar-wrap"><i class="bar" style="height: 43%"></i><i class="bar" style="height: 61%"></i></div><div class="bar-wrap"><i class="bar" style="height: 55%"></i><i class="bar" style="height: 75%"></i></div><div class="bar-wrap"><i class="bar" style="height: 38%"></i><i class="bar current" style="height: 90%"></i></div><div class="bar-wrap"><i class="bar" style="height: 70%"></i><i class="bar" style="height: 56%"></i></div><div class="bar-wrap"><i class="bar" style="height: 64%"></i><i class="bar" style="height: 79%"></i></div><div class="bar-wrap"><i class="bar" style="height: 46%"></i><i class="bar current" style="height: 84%"></i></div><div class="bar-wrap"><i class="bar" style="height: 58%"></i><i class="bar" style="height: 71%"></i></div></div><div class="chart-labels"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div></article>
+
+				<article class="panel"><div class="panel-header"><h2>Inventory status</h2><a href="#">View all</a></div><div class="product"><div class="product-image">📱</div><div class="product-info"><strong>iPhone 15 Pro</strong><small>Electronics</small></div><span class="stock">In stock</span></div><div class="product"><div class="product-image">📱</div><div class="product-info"><strong>Google Pixel 8</strong><small>Electronics</small></div><span class="stock low">in stock</span></div><div class="product"><div class="product-image">📱</div><div class="product-info"><strong>OnePlus 12</strong><small>Electronics</small></div><span class="stock">In stock</span></div><div class="product"><div class="product-image">📱</div><div class="product-info"><strong>Motorola Edge 50</strong><small>Electronics</small></div><span class="stock low">available</span></div></article>
+
+				<article class="panel orders"><div class="panel-header"><h2>Recent orders</h2><a href="#">View all orders</a></div><table><thead><tr><th>Order</th><th>Customer</th><th>Product</th><th>Date</th><th>Amount</th><th>Status</th></tr></thead><tbody><tr><td>#YS-1058</td><td><span class="customer"><span class="mini-avatar">AR</span> Ankit Rao</span></td><td>iPhone 15 Pro</td><td>Aug 27, 2026</td><td>$999</td><td><span class="status">Completed</span></td></tr><tr><td>#YS-1047</td><td><span class="customer"><span class="mini-avatar">NP</span> Neha Patel</span></td><td>Google Pixel 8</td><td>Aug 27, 2026</td><td>$699</td><td><span class="status pending">unoreds</span></td></tr><tr><td>#YS-1046</td><td><span class="customer"><span class="mini-avatar">VK</span> Vivek Kumar</span></td><td>OnePlus 12</td><td>Aug 26, 2026</td><td>$250</td><td><span class="status">Completed</span></td></tr></tbody></table></article>
+			</section>
+		</main>
+	</div>
+</body>
+</html>
