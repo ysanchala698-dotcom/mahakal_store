@@ -582,6 +582,88 @@
       .product-actions { grid-template-columns: 1fr 38px; }
       .details-button { font-size: 12px; }
     }
+    * {
+     margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f4f4f4;
+      font-family: Arial, sans-serif;
+    }
+
+    .slider {
+      width: 90%;
+      max-width: 1100px;
+     height: 400px;
+      margin: 50px auto;
+      overflow: hidden;
+      border-radius: 15px;
+     box-shadow: 0 5px 20px #999;
+    }
+
+    .slides {
+     display: flex;
+     height: 100%;
+     animation: scroll 15s infinite;
+    }
+
+    .slides img {
+     min-width: 100%;
+     width: 100%;
+     height: 100%;
+     object-fit: cover;
+    }
+
+    @keyframes scroll {
+      0%, 20% {
+         transform: translateX(0);
+       }
+      25%, 45% {
+         transform: translateX(-100%);
+      }
+      50%, 70% {
+         transform: translateX(-200%);
+      }
+      75%, 95% {
+         transform: translateX(-300%);
+     }
+     100% {
+         transform: translateX(0);
+     }
+}
+    .slider {
+      width: 100%;
+      overflow: hidden;
+      margin: 30px auto;
+    }
+
+    .slides {
+      display: flex;
+      gap: 10px;
+      width: max-content;
+      animation: move 10s linear infinite;
+    }
+
+    .slides img {
+      width: 150px;
+      height: 480px;
+      object-fit: contain;
+      background: rgb(170, 106, 106);
+      border-radius: 10px;
+      padding: 5px;
+    }
+
+      @keyframes move {
+      from {
+          transform: translateX(0);
+      }
+      to {
+         transform: translateX(-50%);
+     }
+}
+</style>
   </style>
 </head>
 <body>
@@ -622,19 +704,18 @@
 
   <main>
     <section class="hero" id="new">
-      <div class="hero-copy">
-        <p class="eyebrow">New generation</p>
-        <h1>Meet the future.</h1>
-        <p>Powerful performance, remarkable cameras and all-day battery life. Find the phone that fits your world.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#phones">Shop phones</a>
-          <a class="button button-secondary" href="i phone 18 pro max.html">Explore iPhone 18</a>
-          <a class="button button-primary" href="login all.html">log in</a>
-        </div>
+     
       </div>
-      <div class="hero-visual" aria-hidden="true">
+       <div class="slides">
         <img src="image/i phone 18 pro max.png" alt="">
+        <img src="image/i phone  17 pro.png" alt="Mobile 1">
+        <img src="image/semsung galaxy s25.png" alt="Mobile 2">
+        <img src="image/vivo v40 (2).png" alt="Mobile 3">
+        <img src="image/redmi 17c.(2)png.png" alt="Mobile 4">
+    </div>
       </div>
+    </div>
+     
     </section>
 
     <section class="section" id="phones">
